@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FDF8F0;
+  --color-ivory-dark: #FAF4E8;
+  --color-gold: #D4A017;
+  --color-gold-dark: #B8860B;
+  --color-gold-muted: rgba(212,160,23,0.3);
+  --color-charcoal: #1A1A1A;
+  --color-charcoal-light: #2C2C2C;
+  --color-warm-gray: #6B6560;
+  --color-warm-gray-light: #9E9890;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background-color: #FDF8F0;
+  color: #1A1A1A;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #FAF4E8; }
+::-webkit-scrollbar-thumb { background: #D4A017; border-radius: 3px; opacity: 0.5; }
+::-webkit-scrollbar-thumb:hover { background: #B8860B; }
+
+/* Gold input focus */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #D4A017 !important;
+  box-shadow: 0 0 0 3px rgba(212,160,23,0.12);
+}
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .print-area { width: 100%; margin: 0; padding: 0; box-shadow: none; }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.fade-in { animation: fadeIn 0.25s ease forwards; }
+.slide-in { animation: slideInRight 0.25s ease forwards; }
+.toast-in { animation: toastIn 0.3s ease forwards; }
+
+/* Table zebra */
+.table-row-even { background: #FFFDF9; }
+.table-row-odd { background: #FDF8F0; }
+
+/* Professional Numbers Style */
+.pro-nums { 
+  font-family: 'DM Sans', sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Gold border left accent */
+.card-accent { border-left: 3px solid #D4A017; }
